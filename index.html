@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zairish ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at top, #781d39, transparent 55%),
+      linear-gradient(140deg, #16060d, #390b1c, #680e2c);
+    font-family: Georgia, serif;
+    color: #fff0e8;
+}
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ambient span {
+    position: absolute;
+    bottom: -40px;
+    color: #ff9bb3;
+    animation: rise linear infinite;
+    opacity: 0;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: .6; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.wrapper {
+    text-align: center;
+    z-index: 2;
+    width: 100%;
+    padding: 20px;
+}
+
+.tag {
+    color: #e5a4b7;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 17px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #dcaaba;
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 75px;
+}
+
+.envelope {
+    width: 320px;
+    height: 210px;
+    margin: auto;
+    position: relative;
+    cursor: pointer;
+    filter: drop-shadow(0 25px 30px #09000688);
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-7px);
+}
+
+.base {
+    position: absolute;
+    inset: 0;
+    background: #a52a4b;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.paper {
+    position: absolute;
+    background: #fff4e9;
+    color: #70203a;
+    width: 285px;
+    height: 175px;
+    left: 17px;
+    top: 15px;
+    border-radius: 4px;
+    z-index: 2;
+    padding: 22px 20px;
+    transition: 1s;
+    overflow: hidden;
+    text-align: left;
+}
+
+.paper h2 {
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 13px;
+    text-align: center;
+}
+
+.paper p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.front-left {
+    position: absolute;
+    inset: 0;
+    background: #c04765;
+    clip-path: polygon(0 0, 50% 55%, 0 100%);
+    z-index: 3;
+}
+
+.front-right {
+    position: absolute;
+    inset: 0;
+    background: #8d1c3b;
+    clip-path: polygon(100% 0, 50% 55%, 100% 100%);
+    z-index: 3;
+}
+
+.front-bottom {
+    position: absolute;
+    inset: 0;
+    background: #ad294c;
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 4;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 120px solid #df718d;
+    transform-origin: top;
+    transition: .8s;
+    z-index: 5;
+}
+
+.stamp {
+    position: absolute;
+    top: 83px;
+    left: 137px;
+    width: 46px;
+    height: 46px;
+    background: #f3c3cc;
+    color: #8b1c3b;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    z-index: 6;
+    transition: .4s;
+    box-shadow: 0 3px 12px #450b20;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .stamp {
+    opacity: 0;
+    transform: scale(.3);
+}
+
+.envelope.open .paper {
+    height: 340px;
+    transform: translateY(-210px);
+    z-index: 7;
+    box-shadow: 0 15px 35px #09000666;
+}
+
+.instruction {
+    margin-top: 70px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #e5a8b8;
+}
+
+.signature {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #c77b92;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 380px) {
+    .envelope {
+        transform: scale(.85);
+    }
+
+    .envelope:hover {
+        transform: scale(.85) translateY(-7px);
+    }
+
+    .envelope.open .paper {
+        transform: translateY(-190px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<main class="wrapper">
+
+    <div class="tag">A SPECIAL MESSAGE</div>
+
+    <h1>For Zairish ❤️</h1>
+
+    <p class="description">
+        A little letter made especially for you.
+    </p>
+
+    <div class="envelope" id="envelope" onclick="toggleEnvelope()">
+
+        <div class="base"></div>
+
+        <div class="paper">
+
+            <h2>Dear Zairish, ♡</h2>
+
+            <p>
+                I just want to say na I'm really proud
+                of you. I'm happy na nakikita kong
+                naa-achieve mo yung mga bagay na
+                pinaghirapan mo.
+                <br><br>
+
+                You deserve all of this, and I hope
+                you know that. Always remember na
+                kahit small or big achievements mo,
+                I'll always be happy for you.
+                <br><br>
+
+                Keep doing what you love and don't
+                pressure yourself too much. I'll always
+                support you and cheer for you.
+                <br><br>
+
+                I'm proud of you, always. ❤️
+            </p>
+
+        </div>
+
+        <div class="front-left"></div>
+        <div class="front-right"></div>
+        <div class="front-bottom"></div>
+        <div class="flap"></div>
+        <div class="stamp">♥</div>
+
+    </div>
+
+    <p class="instruction" id="instruction">
+        CLICK THE ENVELOPE TO OPEN
+    </p>
+
+    <p class="signature">MADE WITH LOVE ♡</p>
+
+</main>
+
+<script>
+let isOpen = false;
+
+function toggleEnvelope() {
+
+    isOpen = !isOpen;
+
+    document.getElementById("envelope")
+        .classList.toggle("open", isOpen);
+
+    document.getElementById("instruction").textContent =
+        isOpen
+        ? "A LETTER STRAIGHT FROM THE HEART ♡"
+        : "CLICK THE ENVELOPE TO OPEN";
+}
+
+// Floating hearts animation
+const ambient = document.getElementById("ambient");
+
+for (let i = 0; i < 35; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.innerHTML = Math.random() > .5 ? "♥" : "♡";
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 22) + "px";
+
+    heart.style.animationDuration =
+        (6 + Math.random() * 9) + "s";
+
+    heart.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    ambient.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
